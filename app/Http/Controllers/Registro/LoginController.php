@@ -39,7 +39,9 @@ class LoginController extends Controller
 
         // Validación
         $request->validate([
-            'email' => 'required|email:rfc,dns|max:255',
+            // Al iniciar sesión basta con validar el formato: comprobar el DNS del dominio
+            // obliga a tener internet y no aporta nada (el usuario ya existe en la base de datos).
+            'email' => 'required|email:rfc|max:255',
             'password' => 'required',
         ], [
             'email.required' => 'El correo electrónico es obligatorio.',

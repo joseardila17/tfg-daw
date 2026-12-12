@@ -1,66 +1,141 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sportify · Tienda online de deportes
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Tienda online de complementos deportivos desarrollada como **proyecto de fin de ciclo del Grado Superior en Desarrollo de Aplicaciones Web (DAW)**. Incluye la parte pública para los clientes y un panel de administración para gestionar el catálogo, los pedidos y los usuarios.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Para los clientes**
+- Catálogo de productos con categorías, buscador y ficha de producto con tallas.
+- Carrito de la compra con cupones de descuento, lista de deseos y reseñas de productos.
+- Proceso de pago y pedidos, con **factura en PDF** y factura de devolución.
+- Registro con **verificación del correo mediante un código**, inicio de sesión y recuperación de contraseña.
+- Perfil de usuario, notificaciones dentro de la aplicación, formulario de contacto y suscripción.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Para los administradores**
+- Gestión de productos y tallas, categorías, fabricantes y proveedores.
+- Gestión de descuentos y de pedidos.
+- Gestión de usuarios.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tecnologías
 
-## Learning Laravel
+| Parte | Tecnología |
+| --- | --- |
+| Backend | PHP 8.2+ y Laravel 12 |
+| Interfaz | Blade, Livewire 3 y TailwindCSS 4 (con Vite) |
+| Base de datos | MySQL / MariaDB |
+| Otras librerías | DomPDF (facturas), SweetAlert, Wire Elements Modal, Laravel Lang (traducciones) |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Requisitos
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **PHP 8.2 o superior** con las extensiones `bcmath`, `ctype`, `curl`, `dom`, `fileinfo`, `gd`, `intl`, `mbstring`, `openssl`, `pdo_mysql`, `tokenizer`, `xml` y `zip`.
+- **Composer 2**.
+- **Node.js 20 o superior** y npm.
+- **MySQL 8 o MariaDB 10.6 o superior**.
+- Conexión a internet: parte de las librerías de la interfaz (iconos, fuentes, etc.) se cargan desde CDN.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+> En Windows, la forma más sencilla de tenerlo todo es [Laragon](https://laragon.org/) (incluye PHP, MySQL, Composer y Node). Con XAMPP también funciona, pero tendrás que activar `bcmath` e `intl` en `php.ini` quitando el `;` delante de `extension=bcmath` y `extension=intl`.
 
-## Laravel Sponsors
+## Instalación
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. **Clona el repositorio** e instala las dependencias:
 
-### Premium Partners
+   ```bash
+   git clone https://github.com/joseardila17/tfg-daw.git
+   cd tfg-daw
+   composer install
+   npm install
+   ```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+2. **Crea el archivo de configuración** y genera la clave de la aplicación:
 
-## Contributing
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   En PowerShell, sustituye la primera línea por `copy .env.example .env`.
 
-## Code of Conduct
+3. **Crea la base de datos** vacía (por ejemplo, desde phpMyAdmin o la consola de MySQL):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+   ```sql
+   CREATE DATABASE sportify CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
 
-## Security Vulnerabilities
+   Después abre `.env` y ajusta `DB_USERNAME` y `DB_PASSWORD` con los datos de tu servidor MySQL. Por defecto el usuario es `root` sin contraseña, y la base de datos se llama `sportify`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Crea las tablas y carga los datos de ejemplo**:
 
-## License
+   ```bash
+   php artisan migrate --seed
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+5. **Compila los estilos y arranca la aplicación** (en dos terminales distintas):
+
+   ```bash
+   npm run dev
+   ```
+
+   ```bash
+   php artisan serve
+   ```
+
+   Abre <http://localhost:8000> en el navegador.
+
+Si solo quieres ver la web sin modificar los estilos, puedes ejecutar `npm run build` una vez en lugar de dejar `npm run dev` abierto.
+
+## Usuarios de demostración
+
+Los datos de ejemplo crean dos cuentas para probar cada perfil:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Cliente | `josemanuel.ardila@cliente.com` | `Cliente123+` |
+| Administrador | `elena.fernandez@admin.com` | `Admin123+` |
+
+Son cuentas de prueba creadas por el seeder. Cámbialas si despliegas el proyecto en un servidor real.
+
+## Correos y código de verificación
+
+Por defecto `MAIL_MAILER=log`: la aplicación **no envía correos reales**, los escribe en `storage/logs/laravel.log`. Si te registras con una cuenta nueva, el código de verificación de 6 dígitos aparece en ese archivo. Para enviar correos de verdad, configura un servidor SMTP (Mailtrap, Gmail, etc.) en las variables `MAIL_*` del archivo `.env`.
+
+## Tests
+
+Las pruebas usan una base de datos propia para no tocar la de desarrollo. Créala una vez:
+
+```sql
+CREATE DATABASE sportify_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Y ejecútalas con:
+
+```bash
+php artisan test
+```
+
+El usuario y la contraseña de MySQL se toman de tu `.env`.
+
+## Problemas frecuentes
+
+- **`ext-bcmath` is missing al hacer `composer install`:** activa la extensión `bcmath` en tu `php.ini`.
+- **Error `index ... already exists` al migrar:** estás usando SQLite. Las migraciones están pensadas para MySQL / MariaDB, comprueba que `DB_CONNECTION=mysql` en tu `.env`.
+- **La página se ve sin estilos:** ejecuta `npm run dev` (o `npm run build`) y comprueba que tienes conexión a internet para las librerías externas.
+- **No me deja iniciar sesión con una cuenta nueva:** primero hay que verificar el correo con el código (ver más arriba).
+
+## Estructura del proyecto
+
+```
+app/Http/Controllers/   Controladores (Productos, Registro, Usuarios, Notificaciones)
+app/Models/             Modelos Eloquent
+app/Notifications/      Notificaciones y correos
+database/migrations/    Esquema de la base de datos
+database/seeders/       Datos de ejemplo
+resources/views/        Vistas Blade
+routes/web.php          Rutas de la aplicación
+tests/                  Pruebas automáticas
+```
+
+## Autor
+
+**José Manuel Ardila Alba** · [GitHub](https://github.com/joseardila17) · [LinkedIn](https://www.linkedin.com/in/jos%C3%A9-manuel-ardila-alba-9b7393306/)
+
+Proyecto académico desarrollado con fines educativos.
